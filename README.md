@@ -4,7 +4,7 @@
   <a href="https://linkedin.com/in/rohitmishra03"><img src="./assets/l-linkedin.svg" height="36" alt="LinkedIn"/></a>&nbsp;
   <a href="https://relucere.vercel.app"><img src="./assets/l-portfolio.svg" height="36" alt="Portfolio"/></a>&nbsp;
   <a href="mailto:rohit20032012@gmail.com"><img src="./assets/l-email.svg" height="36" alt="Email"/></a>&nbsp;
-  <img src="https://hits.sh/github.com/RMx-03.svg?label=profile%20views&color=2f8f74&labelColor=0c1117&style=for-the-badge" height="36" alt="Profile views"/>
+  <img src="https://hits.sh/github.com/RMx-03.svg?label=profile%20views&color=16a34a&labelColor=0a0a0a&style=for-the-badge" height="36" alt="Profile views"/>
 </p>
 
 I build the infrastructure that lets companies run LLMs in production safely: **multi-tenant AI platforms, LLM gateways with per-tenant budgets and model allow-lists, agent orchestration and document intelligence**. My default questions about any AI feature are *which tenant is this, what does it cost, how do we know it's right, and what happens when it fails.*

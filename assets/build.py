@@ -17,11 +17,11 @@ OUT = Path(__file__).parent
 LOGIN = "RMx-03"
 ICONS = "https://cdn.jsdelivr.net/npm/simple-icons@16.40.0/icons/{}.svg"
 
-# palette: near-black base, deep accents
-BG, SURF, LINE = "#07090d", "#0c1117", "#1b2230"
-TEXT, MUTED, DIM = "#d6dde6", "#6b7686", "#3a4350"
-JADE, JADE_HI = "#2f8f74", "#4fbf9b"
-BRASS, INDIGO, PLUM, SLATE = "#a8782f", "#3c4aa8", "#6e3f78", "#2b3442"
+# palette: neutral black base (no blue tint), high-contrast accents
+BG, SURF, LINE = "#000000", "#0a0a0a", "#262626"
+TEXT, MUTED, DIM = "#f5f5f5", "#a3a3a3", "#525252"
+GREEN, GREEN_HI = "#22c55e", "#4ade80"
+ORANGE, VIOLET, PINK, GRAY, YELLOW = "#f97316", "#a855f7", "#ec4899", "#3f3f3f", "#facc15"
 
 SANS = "'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif"
 MONO = "ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace"
@@ -94,10 +94,10 @@ def write(name, content):
 def hero():
     W, H = 840, 430
     b = [frame(W, H, "trace · rmx-03/profile",
-               f'<circle cx="{W-74}" cy="20" r="4" fill="{JADE_HI}" class="pulse"/>'
-               + t(W - 62, 25, "live", 12, JADE_HI))]
+               f'<circle cx="{W-74}" cy="20" r="4" fill="{GREEN_HI}" class="pulse"/>'
+               + t(W - 62, 25, "live", 12, GREEN_HI))]
     b.append(t(36, 96, "Rohit Mishra", 40, TEXT, "s", 700, extra=f'class="s up" {d(0)}'))
-    b.append(t(38, 126, "AI Systems Engineer", 16, JADE_HI, extra=f'class="m up" {d(1)}'))
+    b.append(t(38, 126, "AI Systems Engineer", 16, GREEN_HI, extra=f'class="m up" {d(1)}'))
     b.append(t(38, 150, "multi-tenant AI platforms · LLM gateways · agents · evals", 13, MUTED,
                extra=f'class="m up" {d(2)}'))
 
@@ -112,16 +112,16 @@ def hero():
         b.append(t(x, top + 22, label, 11, DIM))
         b.append(f'<path d="M{x} {top+32}V{H-50}" stroke="{LINE}" stroke-dasharray="2 4"/>')
     now = x0 + 29.4 * px
-    b.append(f'<path d="M{now:.1f} {top+30}V{H-50}" stroke="{JADE}" stroke-opacity=".5" '
+    b.append(f'<path d="M{now:.1f} {top+30}V{H-50}" stroke="{GREEN}" stroke-opacity=".5" '
              f'stroke-dasharray="3 3" class="fade" {d(0, base=1.4)}/>')
-    b.append(t(now, top + 22, "now", 11, JADE_HI, anchor="middle", extra=f'class="m fade" {d(0, base=1.4)}'))
+    b.append(t(now, top + 22, "now", 11, GREEN_HI, anchor="middle", extra=f'class="m fade" {d(0, base=1.4)}'))
 
     spans = [  # name, start month, end month, color, text color
-        ("excelerate.data_analyst", 0, 3, SLATE, MUTED),
-        ("zyrixcraft.founding_eng", 3, 9, SLATE, MUTED),
-        ("spacey_science.ai_backend", 9, 15, INDIGO, MUTED),
-        ("fox_india.applied_ai", 15, 26, BRASS, "#c9ced6"),
-        ("revive_analytics.ai_systems", 19, 29.4, JADE, TEXT),
+        ("excelerate.data_analyst", 0, 3, GRAY, MUTED),
+        ("zyrixcraft.founding_eng", 3, 9, GRAY, MUTED),
+        ("spacey_science.ai_backend", 9, 15, VIOLET, MUTED),
+        ("fox_india.applied_ai", 15, 26, ORANGE, "#e5e5e5"),
+        ("revive_analytics.ai_systems", 19, 29.4, GREEN, TEXT),
     ]
     defs = (f'<linearGradient id="sh"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
             f'<stop offset=".5" stop-color="#fff" stop-opacity=".35"/>'
@@ -129,7 +129,7 @@ def hero():
     for i, (name, s, e, color, tc) in enumerate(spans):
         y = top + 48 + i * 30
         live = i == len(spans) - 1
-        b.append(t(36, y + 12, ("▸ " if live else "  ") + name, 12, JADE_HI if live else tc,
+        b.append(t(36, y + 12, ("▸ " if live else "  ") + name, 12, GREEN_HI if live else tc,
                    extra=f'class="m up" {d(i, .12, .3)}'))
         bx, bw = x0 + s * px, (e - s) * px
         b.append(f'<rect x="{bx:.1f}" y="{y}" width="{bw:.1f}" height="14" rx="3" fill="{color}" '
@@ -138,10 +138,10 @@ def hero():
             defs += f'<clipPath id="lc"><rect x="{bx:.1f}" y="{y}" width="{bw:.1f}" height="14" rx="3"/></clipPath>'
             b.append(f'<g clip-path="url(#lc)"><rect x="{bx-50:.1f}" y="{y}" width="50" height="14" '
                      f'fill="url(#sh)" class="sweep" style="--d:{bw+50:.0f}px"/></g>')
-            b.append(f'<circle cx="{bx+bw:.1f}" cy="{y+7}" r="4" fill="{JADE_HI}" class="pulse"/>')
+            b.append(f'<circle cx="{bx+bw:.1f}" cy="{y+7}" r="4" fill="{GREEN_HI}" class="pulse"/>')
     b.append(f'<path d="M24 {H-40}H{W-24}" stroke="{LINE}"/>')
     b.append(t(36, H - 16, "location=Indore,IN  mode=remote  exp=2y+  status=OK", 12, MUTED))
-    b.append(t(W - 36, H - 16, "relucere.vercel.app", 12, JADE_HI, anchor="end"))
+    b.append(t(W - 36, H - 16, "relucere.vercel.app", 12, GREEN_HI, anchor="end"))
     return svg(W, H, "".join(b), "Rohit Mishra, AI Systems Engineer. Career timeline: Excelerate, "
                "Zyrixcraft, Spacey Science, Fox India Voyages, Revive Analytics (current).", defs)
 
@@ -150,7 +150,7 @@ def hero():
 
 def section(name, note):
     W, H = 840, 34
-    b = (t(2, 21, "//", 13, JADE, extra=f'class="m fade"')
+    b = (t(2, 21, "//", 13, GREEN, extra=f'class="m fade"')
          + t(26, 21, name, 13, TEXT, weight=600, extra=f'class="m up"')
          + f'<path d="M{40 + len(name) * 8.2:.0f} 16H{W - 12 - len(note) * 7.2:.0f}" stroke="{LINE}" class="grow" {d(1, base=.1)}/>'
          + t(W - 2, 21, note, 11, DIM, anchor="end", extra=f'class="m fade" {d(2)}'))
@@ -178,7 +178,7 @@ def card(name, status, status_color, lines, tags, accent, fname, i):
              f'<circle cx="{W-20-pw+12}" cy="38" r="3.5" fill="{status_color}" class="pulse"/>'
              + t(W - 20 - pw + 21, 42, status, 11, status_color) + "</g>")
     for j, line in enumerate(lines):
-        b.append(t(24, 80 + j * 20, line, 13, "#9aa4b1", "s", extra=f'class="s up" {d(j, .07, base + .15)}'))
+        b.append(t(24, 80 + j * 20, line, 13, "#bdbdbd", "s", extra=f'class="s up" {d(j, .07, base + .15)}'))
     row, _ = chips(24, H - 42, tags, base=base + .4)
     b.append(row)
     write(fname, svg(W, H, "".join(b), f"{name} ({status}): {' '.join(lines)}"))
@@ -188,24 +188,24 @@ def card(name, status, status_color, lines, tags, accent, fname, i):
 
 # layer name, accent, tiles: (simple-icons slug or monogram, label, color, url)
 SKILLS = [
-    ("ai + agents", JADE, [
-        ("langgraph", "LangGraph", "#c9d1d9", "https://www.langchain.com/langgraph"),
-        ("langchain", "LangChain", "#c9d1d9", "https://www.langchain.com"),
-        ("modelcontextprotocol", "MCP", "#c9d1d9", "https://modelcontextprotocol.io"),
+    ("ai + agents", GREEN, [
+        ("langgraph", "LangGraph", "#e5e5e5", "https://www.langchain.com/langgraph"),
+        ("langchain", "LangChain", "#e5e5e5", "https://www.langchain.com"),
+        ("modelcontextprotocol", "MCP", "#e5e5e5", "https://modelcontextprotocol.io"),
         ("claude", "Claude", "#D97757", "https://www.anthropic.com/claude"),
         ("googlegemini", "Gemini", "#8E75B2", "https://deepmind.google/technologies/gemini/"),
-        ("=OAI", "OpenAI", "#c9d1d9", "https://openai.com"),
+        ("=OAI", "OpenAI", "#e5e5e5", "https://openai.com"),
         ("=BR", "Bedrock", "#c9852b", "https://aws.amazon.com/bedrock/"),
-        ("=LL", "LiteLLM", JADE_HI, "https://www.litellm.ai"),
+        ("=LL", "LiteLLM", GREEN_HI, "https://www.litellm.ai"),
     ]),
-    ("evals + obs", BRASS, [
+    ("evals + obs", ORANGE, [
         ("opentelemetry", "OTel", "#e0a82e", "https://opentelemetry.io"),
-        ("=LS", "LangSmith", "#c9d1d9", "https://www.langchain.com/langsmith"),
+        ("=LS", "LangSmith", "#e5e5e5", "https://www.langchain.com/langsmith"),
         ("=LF", "Langfuse", "#e6b450", "https://langfuse.com"),
-        ("=DE", "DeepEval", "#8f9cf0", "https://deepeval.com"),
+        ("=DE", "DeepEval", "#c084fc", "https://deepeval.com"),
         ("pytest", "pytest", "#0A9EDC", "https://pytest.org"),
     ]),
-    ("backend", INDIGO, [
+    ("backend", VIOLET, [
         ("python", "Python", "#4B8BBE", "https://www.python.org"),
         ("fastapi", "FastAPI", "#009688", "https://fastapi.tiangolo.com"),
         ("pydantic", "Pydantic", "#E92063", "https://docs.pydantic.dev"),
@@ -215,7 +215,7 @@ SKILLS = [
         ("nodedotjs", "Node.js", "#5FA04E", "https://nodejs.org"),
         ("go", "Go", "#00ADD8", "https://go.dev"),
     ]),
-    ("data", PLUM, [
+    ("data", PINK, [
         ("postgresql", "Postgres", "#5b8fd6", "https://www.postgresql.org"),
         ("=ORA", "Oracle", "#C74634", "https://www.oracle.com/database/"),
         ("redis", "Redis", "#DC382D", "https://redis.io"),
@@ -224,7 +224,7 @@ SKILLS = [
         ("supabase", "Supabase", "#3FCF8E", "https://supabase.com"),
         ("=CH", "ChromaDB", "#e6b450", "https://www.trychroma.com"),
     ]),
-    ("cloud", SLATE, [
+    ("cloud", YELLOW, [
         ("=aws", "AWS", "#c9852b", "https://aws.amazon.com"),
         ("googlecloud", "GCP", "#4285F4", "https://cloud.google.com"),
         ("docker", "Docker", "#2496ED", "https://www.docker.com"),
@@ -250,7 +250,7 @@ def tile(key, label, color, n):
     b = (f'<g class="up" {d(n, .035, .1)}>'
          f'<rect x=".5" y=".5" width="71" height="71" rx="12" fill="{SURF}" stroke="{LINE}"/>'
          f'<circle cx="36" cy="27" r="24" fill="url(#g)"/>{glyph}'
-         + t(36, 61, label, 9.5, "#9aa4b1", anchor="middle") + "</g>")
+         + t(36, 61, label, 9.5, "#bdbdbd", anchor="middle") + "</g>")
     return svg(W, H, b, label, defs)
 
 
@@ -341,9 +341,9 @@ def streaks(days, today):
     return current, longest
 
 
-LEVEL = {"NONE": "#111821", "FIRST_QUARTILE": "#123a30", "SECOND_QUARTILE": "#1b5c49",
-         "THIRD_QUARTILE": "#2a8569", "FOURTH_QUARTILE": "#4fbf9b"}
-LANG_COLORS = [JADE, INDIGO, BRASS, PLUM, "#2c6e8f", "#8a3b3b"]
+LEVEL = {"NONE": "#161616", "FIRST_QUARTILE": "#14532d", "SECOND_QUARTILE": "#15803d",
+         "THIRD_QUARTILE": "#22c55e", "FOURTH_QUARTILE": "#86efac"}
+LANG_COLORS = [GREEN, ORANGE, VIOLET, PINK, YELLOW, "#ef4444"]
 
 
 def stats(s):
@@ -362,7 +362,7 @@ def stats(s):
              (f"{s['repos']}", "public repos", "on GitHub")]
     for i, (num, label, sub) in enumerate(cells):
         x = 36 + i * 130
-        b.append(f'<g class="up" {d(i, .07)}>' + t(x, 86, num, 26, JADE_HI if i == 3 else TEXT, "s", 700)
+        b.append(f'<g class="up" {d(i, .07)}>' + t(x, 86, num, 26, GREEN_HI if i == 3 else TEXT, "s", 700)
                  + t(x, 106, label, 11, MUTED) + t(x, 121, sub, 10, DIM) + "</g>")
 
     # heatmap of the last 12 months, cells fade in column by column
@@ -413,29 +413,29 @@ def build_all():
     write("h-skills.svg", section("skills", "hover for names · click for docs"))
     write("h-projects.svg", section("projects", "click a card for the repo"))
     write("h-metrics.svg", section("metrics", "refreshed daily by a GitHub Action"))
-    card("Vantage", "live", JADE_HI,
+    card("Vantage", "live", GREEN_HI,
          ["US-stock research that shows its work. Metrics are",
           "deterministic and traceable to their inputs; the",
           "LLM may only interpret evidence it was given."],
-         ["LangGraph", "FastAPI", "PostgreSQL", "OTel"], JADE, "p-vantage.svg", 0)
-    card("Vortex", "in development", "#d2a253",
+         ["LangGraph", "FastAPI", "PostgreSQL", "OTel"], GREEN, "p-vantage.svg", 0)
+    card("Vortex", "in development", "#fb923c",
          ["An LLM inference runtime from first principles:",
           "request scheduling, continuous batching and",
           "KV-cache management on one constrained GPU."],
-         ["PyTorch", "CUDA", "KV-cache", "CI x2 OS"], BRASS, "p-vortex.svg", 1)
-    card("Refund Agent", "shipped", "#8f9cf0",
+         ["PyTorch", "CUDA", "KV-cache", "CI x2 OS"], ORANGE, "p-vortex.svg", 1)
+    card("Refund Agent", "shipped", "#f472b6",
          ["Refund automation where the LLM parses and replies",
           "but cannot approve. Decisions come from deterministic",
           "policy checks, with full audit logs."],
-         ["FastAPI", "React", "multi-LLM", "pytest"], INDIGO, "p-refund.svg", 2)
-    card("Deep Research Agent", "shipped", "#8f9cf0",
+         ["FastAPI", "React", "multi-LLM", "pytest"], VIOLET, "p-refund.svg", 2)
+    card("Deep Research Agent", "shipped", "#f472b6",
          ["Planner/executor research agent: query decomposition,",
           "live web + document retrieval, and DeepEval scoring",
           "for relevance and factual accuracy."],
-         ["LangChain", "RAG", "Tavily", "DeepEval"], PLUM, "p-research.svg", 3)
+         ["LangChain", "RAG", "Tavily", "DeepEval"], PINK, "p-research.svg", 3)
     link("linkedin", "in", "#5b8fd6", "l-linkedin.svg", 0)
-    link("portfolio", "↗", JADE_HI, "l-portfolio.svg", 1)
-    link("email", "@", "#d2a253", "l-email.svg", 2)
+    link("portfolio", "↗", GREEN_HI, "l-portfolio.svg", 1)
+    link("email", "@", YELLOW, "l-email.svg", 2)
     grid = skills()
     readme = OUT.parent / "README.md"
     text = readme.read_text(encoding="utf-8")
