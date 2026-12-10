@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="Gemini"><title>Gemini</title><style>
+.s{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif} .m{font-family:ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace}
+.up{transform-box:fill-box;animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.fade{animation:fade .9s ease-out both}
+.grow{transform-box:fill-box;transform-origin:left;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}
+.growy{transform-box:fill-box;transform-origin:top;animation:growy .9s cubic-bezier(.2,.7,.2,1) both}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.sweep{animation:sweep 3.6s ease-in-out 1.4s infinite}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(var(--d))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs><radialGradient id="g"><stop offset="0" stop-color="#8E75B2" stop-opacity=".22"/><stop offset="1" stop-color="#8E75B2" stop-opacity="0"/></radialGradient></defs><g class="up" style="animation-delay:0.24s"><rect x=".5" y=".5" width="71" height="71" rx="12" fill="#0c1117" stroke="#1b2230"/><circle cx="36" cy="27" r="24" fill="url(#g)"/><g transform="translate(22 12) scale(1.1667)"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81" fill="#8E75B2"/></g><text x="36" y="61" class="m" font-size="9.5" fill="#9aa4b1" font-weight="400" text-anchor="middle" >Gemini</text></g></svg>

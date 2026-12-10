@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="Auth0"><title>Auth0</title><style>
+.s{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif} .m{font-family:ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace}
+.up{transform-box:fill-box;animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.fade{animation:fade .9s ease-out both}
+.grow{transform-box:fill-box;transform-origin:left;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}
+.growy{transform-box:fill-box;transform-origin:top;animation:growy .9s cubic-bezier(.2,.7,.2,1) both}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.sweep{animation:sweep 3.6s ease-in-out 1.4s infinite}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(var(--d))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs><radialGradient id="g"><stop offset="0" stop-color="#EB5424" stop-opacity=".22"/><stop offset="1" stop-color="#EB5424" stop-opacity="0"/></radialGradient></defs><g class="up" style="animation-delay:1.22s"><rect x=".5" y=".5" width="71" height="71" rx="12" fill="#0c1117" stroke="#1b2230"/><circle cx="36" cy="27" r="24" fill="url(#g)"/><g transform="translate(22 12) scale(1.1667)"><path d="M21.98 7.448L19.62 0H4.347L2.02 7.448c-1.352 4.312.03 9.206 3.815 12.015L12.007 24l6.157-4.552c3.755-2.81 5.182-7.688 3.815-12.015l-6.16 4.58 2.343 7.45-6.157-4.597-6.158 4.58 2.358-7.433-6.188-4.55 7.63-.045L12.008 0l2.356 7.404 7.615.044z" fill="#EB5424"/></g><text x="36" y="61" class="m" font-size="9.5" fill="#9aa4b1" font-weight="400" text-anchor="middle" >Auth0</text></g></svg>

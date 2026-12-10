@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72" role="img" aria-label="LiteLLM"><title>LiteLLM</title><style>
+.s{font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif} .m{font-family:ui-monospace,SFMono-Regular,'Cascadia Code',Consolas,Menlo,monospace}
+.up{transform-box:fill-box;animation:up .7s cubic-bezier(.2,.7,.2,1) both}
+.fade{animation:fade .9s ease-out both}
+.grow{transform-box:fill-box;transform-origin:left;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both}
+.growy{transform-box:fill-box;transform-origin:top;animation:growy .9s cubic-bezier(.2,.7,.2,1) both}
+.pulse{animation:pulse 2.4s ease-in-out infinite}
+.sweep{animation:sweep 3.6s ease-in-out 1.4s infinite}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes growy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes sweep{from{transform:translateX(0)}to{transform:translateX(var(--d))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><defs><radialGradient id="g"><stop offset="0" stop-color="#4fbf9b" stop-opacity=".22"/><stop offset="1" stop-color="#4fbf9b" stop-opacity="0"/></radialGradient></defs><g class="up" style="animation-delay:0.35s"><rect x=".5" y=".5" width="71" height="71" rx="12" fill="#0c1117" stroke="#1b2230"/><circle cx="36" cy="27" r="24" fill="url(#g)"/><text x="36" y="38" class="m" font-size="15" fill="#4fbf9b" font-weight="700" text-anchor="middle" >LL</text><text x="36" y="61" class="m" font-size="9.5" fill="#9aa4b1" font-weight="400" text-anchor="middle" >LiteLLM</text></g></svg>
